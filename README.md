@@ -1,5 +1,7 @@
 # Credit Risk Default Prediction
 
+[Live dashboard](https://adityak-credit-risk.streamlit.app/) · [API docs](https://credit-risk-api-7zvy.onrender.com/docs) · [API health](https://credit-risk-api-7zvy.onrender.com/health) · [Screenshots](#screenshots)
+
 An end-to-end, reproducible credit default scoring system built on the [Kaggle Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk) dataset: DuckDB SQL feature engineering across 7 relational tables, statistical EDA, leak-free 5-fold CV, Optuna-tuned LightGBM, cost-based underwriting thresholding, SHAP explainability, subgroup fairness auditing, and a containerized FastAPI + Streamlit interface.
 
 The public dashboard uses 200 synthetic applicants scored by the saved model.
@@ -10,6 +12,20 @@ competition rules. This is a portfolio demonstration for educational use.
 
 > [!NOTE]
 > **Portfolio / Demo Only:** This project uses historical lending data from one consumer finance institution and includes demographic fields (`CODE_GENDER`, age) audited in [docs/model_card.md](docs/model_card.md). It is **not** intended or compliant for real underwriting decisions.
+
+## Screenshots
+
+**Explore one applicant.** Select a synthetic profile and see which inputs contributed to its model score.
+
+![Credit Risk synthetic applicant with SHAP risk drivers](docs/screenshots/applicant-explorer.jpg)
+
+**Compare cutoff policies.** Change the approval threshold and cost ratio to see their effect on simulated loss.
+
+![Credit Risk expected-cost curve and aggregate hold-out comparison](docs/screenshots/threshold-explorer.jpg)
+
+Try lowering the cutoff toward 0.030 to see approval rates change on the
+synthetic sample. The API and dashboard run on free hosts and may need a
+moment to wake after inactivity.
 
 ## Pipeline Architecture
 
