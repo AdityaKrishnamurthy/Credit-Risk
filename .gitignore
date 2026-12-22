@@ -1,0 +1,27 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+data/raw/
+data/processed/
+data/splits/*.csv
+dashboard/data/sample_applicants.parquet
+*.duckdb
+*.duckdb.wal
+mlruns/
+mlartifacts/
+models/*.joblib
+# The final model ships with the repo so the API can be deployed from GitHub.
+!models/final_pipeline.joblib
+!data/splits/
+.DS_Store
+Thumbs.db
+AGENTS.md
+CLAUDE.md
+PRD.md
+plans/
