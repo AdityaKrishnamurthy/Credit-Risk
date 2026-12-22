@@ -1,0 +1,10 @@
+# Render Blueprint: the scoring API on the free plan. The Streamlit
+# dashboard deploys separately on Streamlit Community Cloud
+# (entry point dashboard/app.py, which uses dashboard/requirements.txt).
+services:
+  - type: web
+    name: credit-risk-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
