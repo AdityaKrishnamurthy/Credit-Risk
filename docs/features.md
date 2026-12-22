@@ -1,0 +1,27 @@
+# Feature Catalog (`data/processed/features.parquet`)
+
+Built by `src/features/build.py` executing `sql/10_application.sql` through `sql/90_assemble.sql` in DuckDB.
+Grain: **1 row per `SK_ID_CURR`** (`307,511` rows, `262` features excluding `SK_ID_CURR` and `TARGET`).
+
+## Feature Families & EDA Hypotheses
+
+| Family | SQL Source | Count | Key Features | EDA Hypothesis Encoded |
+|---|---|---:|---|---|
+| **Application base & ratios** | `sql/10_application.sql` | 151 | `days_employed_clean`, `flag_days_employed_sentinel`, `app_age_years`, `app_employed_years`, `app_credit_income_ratio`, `app_annuity_income_ratio`, `app_credit_annuity_term`, `app_ext_source_mean/min/max/range/prod`, `app_document_count`, `app_contact_count`, `app_reg_mismatch_count`, missingness flags | `DAYS_EMPLOYED=365243` marks lower-risk pensioner segments (`5.37%` vs `8.66%`); `EXT_SOURCE_MEAN` (`r_rb=-0.433`) and affordability ratios separate default risk |
+| **Bureau summary** | `sql/20_bureau.sql` | 28 | `bur_loan_count`, `bur_active_count`, `bur_closed_share`, `bur_debt_total`, `bur_debt_credit_ratio`, `bur_overdue_sum`, `bur_max_days_overdue`, `bur_overdue_count`, `bur_months_since_recent`, `bur_latest_credit_sum`, `bur_mean_days_between_loans` | Prior bureau overdue debt nearly doubles default rate (`15.41%` vs `7.99%`, `RR=1.93`); high active debt burden and frequent recent credit inquiries signal distress |
+| **Bureau monthly balance** | `sql/21_bureau_balance.sql` | 8 | `bb_loan_count`, `bb_total_months`, `bb_dpd_share_mean`, `bb_dpd_share_max`, `bb_dpd_share_12m_mean`, `bb_dpd_share_12m_max`, `bb_max_status_ever`, `bb_latest_dpd_loan_count` | Recent 12-month bureau delinquency is more predictive of current credit distress than old closed issues |
+| **Previous Home Credit apps** | `sql/30_previous.sql` | 20 | `prev_app_count`, `prev_approval_rate`, `prev_refusal_rate`, `prev_app_to_credit_ratio_mean`, `prev_days_since_last_app`, `prev_last_app_refused`, `prev_last3_refusal_rate` | Recent or repeated internal loan refusals indicate credit hunger or underwriting risk |
+| **Installments repayment** | `sql/40_installments.sql` | 19 | `inst_late_ratio`, `inst_days_late_mean`, `inst_days_late_max`, `inst_underpay_ratio`, `inst_pay_ratio_mean`, `inst_last12_late_ratio`, `inst_last12_days_late_mean`, `inst_last12_underpay_ratio`, `inst_late_trend` | Late or short payments—especially worsening over the last 12 installments—capture liquidity stress before formal default |
+| **POS & cash loans** | `sql/50_pos_cash.sql` | 12 | `pos_month_count`, `pos_loan_count`, `pos_dpd_months`, `pos_dpd_month_share`, `pos_completed_count`, `pos_completed_share`, `pos_recent12_dpd_share` | Higher share of completed prior loans indicates reliability; recent POS DPD signals current payment friction |
+| **Credit card utilisation** | `sql/60_credit_card.sql` | 16 | `cc_balance_mean`, `cc_limit_mean`, `cc_util_mean`, `cc_util_max`, `cc_util_last`, `cc_util_trend`, `cc_drawings_atm_mean`, `cc_dpd_share`, `cc_payment_to_min_mean` | High and rising revolving card utilisation (`cc_util_trend > 0`) and ATM cash advances signal cash-flow strain |
+| **Assembly & cross-table** | `sql/90_assemble.sql` | 8 | `has_bureau_history`, `has_bureau_balance_history`, `has_prev_history`, `has_installments_history`, `has_pos_history`, `has_cc_history`, `total_debt_to_income`, `bur_to_app_credit_ratio` | Explicitly distinguishes "zero debt" from "missing table history" after `LEFT JOIN` and combines total debt across internal/external books |
+
+## Window-Function Features (7+ Families)
+
+1. **`bur_latest_credit_sum`, `bur_latest_debt_ratio`** (`sql/20_bureau.sql`): `ROW_NUMBER() OVER (PARTITION BY SK_ID_CURR ORDER BY DAYS_CREDIT DESC, SK_ID_BUREAU DESC)` isolates the applicant's most recent bureau trade.
+2. **`bur_mean_days_between_loans`** (`sql/20_bureau.sql`): `LAG(DAYS_CREDIT) OVER (PARTITION BY SK_ID_CURR ORDER BY DAYS_CREDIT ASC, SK_ID_BUREAU ASC)` measures inter-loan spacing across consecutive bureau credits.
+3. **`bb_dpd_share_12m_mean`, `bb_dpd_share_12m_max`, `bb_latest_dpd_loan_count`** (`sql/21_bureau_balance.sql`): `ROW_NUMBER() OVER (PARTITION BY SK_ID_BUREAU ORDER BY MONTHS_BALANCE DESC)` isolates the trailing 12 observed months per bureau loan before rolling up to `SK_ID_CURR`.
+4. **`prev_days_since_last_app`, `prev_last_app_refused`, `prev_last3_refusal_rate`** (`sql/30_previous.sql`): `ROW_NUMBER() OVER (PARTITION BY SK_ID_CURR ORDER BY DAYS_DECISION DESC, SK_ID_PREV DESC)` captures latest decision outcome and trailing-3 refusal rate.
+5. **`inst_last12_late_ratio`, `inst_last12_days_late_mean`, `inst_last12_underpay_ratio`, `inst_late_trend`** (`sql/40_installments.sql`): `ROW_NUMBER() OVER (PARTITION BY SK_ID_CURR ORDER BY DAYS_INSTALMENT DESC, SK_ID_PREV DESC, NUM_INSTALMENT_NUMBER DESC)` isolates the 12 most recent installments to detect recent repayment deterioration.
+6. **`pos_completed_count`, `pos_completed_share`, `pos_active_count`** (`sql/50_pos_cash.sql`): `ROW_NUMBER() OVER (PARTITION BY SK_ID_PREV ORDER BY MONTHS_BALANCE DESC)` extracts each prior POS/cash contract's terminal status without double-counting monthly snapshots.
+7. **`cc_util_last` & `cc_util_trend`** (`sql/60_credit_card.sql`): `ROW_NUMBER() OVER (PARTITION BY SK_ID_CURR ORDER BY MONTHS_BALANCE DESC, SK_ID_PREV DESC)` extracts latest revolving utilisation alongside `REGR_SLOPE(util_ratio, MONTHS_BALANCE)` for utilisation trajectory.
