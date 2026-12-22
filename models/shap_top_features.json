@@ -1,0 +1,82 @@
+[
+  {
+    "feature": "app_ext_source_mean",
+    "mean_abs_shap": 0.3527769289279353
+  },
+  {
+    "feature": "CODE_GENDER",
+    "mean_abs_shap": 0.12430434969148989
+  },
+  {
+    "feature": "prev_cnt_payment_mean",
+    "mean_abs_shap": 0.11107689311868905
+  },
+  {
+    "feature": "app_credit_annuity_term",
+    "mean_abs_shap": 0.0986130526259077
+  },
+  {
+    "feature": "inst_last12_late_ratio",
+    "mean_abs_shap": 0.09774749832974446
+  },
+  {
+    "feature": "OWN_CAR_AGE",
+    "mean_abs_shap": 0.07792286752600222
+  },
+  {
+    "feature": "NAME_EDUCATION_TYPE",
+    "mean_abs_shap": 0.07701860715660817
+  },
+  {
+    "feature": "prev_annuity_mean",
+    "mean_abs_shap": 0.0756513428426051
+  },
+  {
+    "feature": "AMT_ANNUITY",
+    "mean_abs_shap": 0.07282027318735121
+  },
+  {
+    "feature": "app_credit_minus_goods",
+    "mean_abs_shap": 0.06842591130028564
+  },
+  {
+    "feature": "bur_latest_debt_ratio",
+    "mean_abs_shap": 0.06546675438921234
+  },
+  {
+    "feature": "app_ext_source_2_x_3",
+    "mean_abs_shap": 0.06225315226605556
+  },
+  {
+    "feature": "bur_debt_credit_ratio",
+    "mean_abs_shap": 0.05929142054772516
+  },
+  {
+    "feature": "inst_total_paid",
+    "mean_abs_shap": 0.056838352216497065
+  },
+  {
+    "feature": "pos_month_count",
+    "mean_abs_shap": 0.055003560165614106
+  },
+  {
+    "feature": "prev_app_to_credit_ratio_mean",
+    "mean_abs_shap": 0.05272134183350597
+  },
+  {
+    "feature": "app_credit_goods_ratio",
+    "mean_abs_shap": 0.05026584829278637
+  },
+  {
+    "feature": "EXT_SOURCE_1",
+    "mean_abs_shap": 0.049033433199406125
+  },
+  {
+    "feature": "app_ext_source_max",
+    "mean_abs_shap": 0.04902260534451564
+  },
+  {
+    "feature": "NAME_FAMILY_STATUS",
+    "mean_abs_shap": 0.048135962980749854
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "threshold": 0.165,
+  "n_test": 61503,
+  "by_age_band": [
+    {
+      "group": "30-50",
+      "count": 31790,
+      "share_pct": 51.68853551859259,
+      "observed_default_rate": 0.0861277131173325,
+      "mean_predicted_prob": 0.0861313801618423,
+      "calibration_gap": 3.66704450979749e-06,
+      "brier": 0.06827071503607593,
+      "approval_rate": 0.8561811890531613,
+      "default_rate_approved": 0.05139980894995959,
+      "tpr_reject_default": 0.48904309715120525,
+      "fpr_reject_good": 0.11128321630180366
+    },
+    {
+      "group": "<30",
+      "count": 8905,
+      "share_pct": 14.478968505601353,
+      "observed_default_rate": 0.11297024143739472,
+      "mean_predicted_prob": 0.11361880571339486,
+      "calibration_gap": 0.0006485642760001437,
+      "brier": 0.08877972258875212,
+      "approval_rate": 0.7769792251544076,
+      "default_rate_approved": 0.06619453678277208,
+      "tpr_reject_default": 0.5447316103379721,
+      "fpr_reject_good": 0.1820483605519686
+    },
+    {
+      "group": ">50",
+      "count": 20808,
+      "share_pct": 33.83249597580606,
+      "observed_default_rate": 0.05867935409457901,
+      "mean_predicted_prob": 0.057193463194980185,
+      "calibration_gap": -0.0014858908995988226,
+      "brier": 0.050298731511475604,
+      "approval_rate": 0.9361783929257977,
+      "default_rate_approved": 0.04394250513347023,
+      "tpr_reject_default": 0.2989352989352989,
+      "fpr_reject_good": 0.0491652626742227
+    }
+  ],
+  "by_gender": [
+    {
+      "group": "F",
+      "count": 40561,
+      "share_pct": 65.9496284734078,
+      "observed_default_rate": 0.06991938068588052,
+      "mean_predicted_prob": 0.07031855245603207,
+      "calibration_gap": 0.0003991717701515435,
+      "brier": 0.05801211676861071,
+      "approval_rate": 0.8990409506668968,
+      "default_rate_approved": 0.04694784182526189,
+      "tpr_reject_default": 0.39633286318758815,
+      "fpr_reject_good": 0.07875414181577203
+    },
+    {
+      "group": "M",
+      "count": 20940,
+      "share_pct": 34.04711965269987,
+      "observed_default_rate": 0.10167144221585482,
+      "mean_predicted_prob": 0.09968547405950971,
+      "calibration_gap": -0.001985968156345108,
+      "brier": 0.07900688791115328,
+      "approval_rate": 0.8190066857688634,
+      "default_rate_approved": 0.05836734693877551,
+      "tpr_reject_default": 0.5298262094880225,
+      "fpr_reject_good": 0.14151294455371857
+    },
+    {
+      "group": "XNA",
+      "count": 2,
+      "share_pct": 0.0032518738923304554,
+      "observed_default_rate": 0.0,
+      "mean_predicted_prob": 0.18449470432259593,
+      "calibration_gap": 0.18449470432259593,
+      "brier": 0.04588241465339371,
+      "approval_rate": 0.5,
+      "default_rate_approved": 0.0,
+      "tpr_reject_default": 0.0,
+      "fpr_reject_good": 0.5
+    }
+  ]
+}
