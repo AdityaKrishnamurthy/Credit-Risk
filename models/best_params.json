@@ -1,0 +1,48 @@
+{
+  "model": "LGBMClassifier",
+  "seed": 42,
+  "n_trials": 50,
+  "n_features": 262,
+  "params": {
+    "learning_rate": 0.039952524277348446,
+    "num_leaves": 17,
+    "max_depth": 7,
+    "min_child_samples": 110,
+    "subsample": 0.6849072740055574,
+    "colsample_bytree": 0.7059196623320037,
+    "reg_alpha": 8.25168901118434,
+    "reg_lambda": 0.003367846071947285,
+    "subsample_freq": 1,
+    "force_col_wise": true,
+    "n_estimators": 759,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbose": -1
+  },
+  "cv_metrics": {
+    "roc_auc": {
+      "mean": 0.7895790542314083,
+      "std": 0.0008871144896577484
+    },
+    "pr_auc": {
+      "mean": 0.28128000865085856,
+      "std": 0.0029255779466463836
+    },
+    "brier": {
+      "mean": 0.06583964577086365,
+      "std": 0.00015191940127252007
+    },
+    "log_loss": {
+      "mean": 0.23642017553866984,
+      "std": 0.00043384864282336883
+    }
+  },
+  "use_scale_pos_weight": false,
+  "use_xgb_blend": false,
+  "xgb_params": {
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "max_depth": 5
+  },
+  "blend_cv_roc_auc_mean": 0.7893079367506447
+}
