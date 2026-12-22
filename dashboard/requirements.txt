@@ -1,0 +1,7 @@
+# Streamlit Community Cloud reads this file (next to the entry point) instead
+# of the full training environment in pyproject.toml.
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+matplotlib==3.11.2
